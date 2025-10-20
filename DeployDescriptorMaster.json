@@ -1,0 +1,23 @@
+{
+   "DeployDescriptor":
+   [
+      {
+		  "Comment": "Change Host of a Job based on job name.",
+         "Property" :"ControlmServer",
+         "Assign" : "IN01"
+      },
+      {
+         "Property" :"Application",
+         "Replace" : [ {"T(.*)" : "PR$1"} ]
+      },
+      {
+         "Property" :"SubApplication",
+         "Replace" : [ {"T(.*)" : "PR$1"} ]
+      },
+      {
+         "ApplyOn"     :  {"Type":"Folder"},
+         "Property" : "@",
+         "Replace" : [ {"T(.*)" : "PR$1"} ]
+      }
+   ]
+}

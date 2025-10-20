@@ -1,0 +1,321 @@
+{
+  "T_DEMOCICD" : {
+    "Type" : "Folder",
+    "ControlmServer" : "IN01",
+    "SiteStandard" : "Empty",
+    "CreatedBy" : "antonio_almeida@bmc.com",
+    "When" : {
+      "RuleBasedCalendars" : {
+        "Included" : [ "EVERYDAY" ],
+        "EVERYDAY" : {
+          "Type" : "Calendar:RuleBased",
+          "When" : {
+            "DaysRelation" : "OR",
+            "WeekDays" : [ "NONE" ],
+            "MonthDays" : [ "ALL" ]
+          }
+        }
+      }
+    },
+    "Job001" : {
+      "Type" : "Job:Command",
+      "SubApplication" : "T_DEMOCICD",
+      "CreatedBy" : "antonio_almeida@bmc.com",
+      "RunAs" : "bmc",
+      "Application" : "T_DEMOCICD",
+      "Command" : "sleep 180",
+      "Host" : "zzz-linux-agent-01",
+      "When" : {
+        "WeekDays" : [ "NONE" ],
+        "MonthDays" : [ "ALL" ],
+        "DaysRelation" : "OR"
+      },
+      "eventsToAdd" : {
+        "Type" : "AddEvents",
+        "Events" : [ {
+          "Event" : "Job001-TO-Job002"
+        }, {
+          "Event" : "Job001-TO-Job003"
+        } ]
+      }
+    },
+    "Job002" : {
+      "Type" : "Job:Command",
+      "SubApplication" : "T_DEMOCICD",
+      "CreatedBy" : "antonio_almeida@bmc.com",
+      "RunAs" : "bmc",
+      "Application" : "T_DEMOCICD",
+      "Command" : "sleep 180",
+      "Host" : "zzz-linux-agent-01",
+      "When" : {
+        "WeekDays" : [ "NONE" ],
+        "MonthDays" : [ "ALL" ],
+        "DaysRelation" : "OR"
+      },
+      "eventsToWaitFor" : {
+        "Type" : "WaitForEvents",
+        "Events" : [ {
+          "Event" : "Job001-TO-Job002"
+        } ]
+      },
+      "eventsToAdd" : {
+        "Type" : "AddEvents",
+        "Events" : [ {
+          "Event" : "Job002-TO-Job004"
+        } ]
+      },
+      "eventsToDelete" : {
+        "Type" : "DeleteEvents",
+        "Events" : [ {
+          "Event" : "Job001-TO-Job002"
+        } ]
+      }
+    },
+    "Job003" : {
+      "Type" : "Job:Command",
+      "SubApplication" : "T_DEMOCICD",
+      "CreatedBy" : "antonio_almeida@bmc.com",
+      "RunAs" : "bmc",
+      "Application" : "T_DEMOCICD",
+      "Command" : "sleep 180",
+      "Host" : "zzz-linux-agent-01",
+      "When" : {
+        "WeekDays" : [ "NONE" ],
+        "MonthDays" : [ "ALL" ],
+        "DaysRelation" : "OR"
+      },
+      "eventsToWaitFor" : {
+        "Type" : "WaitForEvents",
+        "Events" : [ {
+          "Event" : "Job001-TO-Job003"
+        } ]
+      },
+      "eventsToAdd" : {
+        "Type" : "AddEvents",
+        "Events" : [ {
+          "Event" : "Job003-TO-Job004"
+        } ]
+      },
+      "eventsToDelete" : {
+        "Type" : "DeleteEvents",
+        "Events" : [ {
+          "Event" : "Job001-TO-Job003"
+        } ]
+      }
+    },
+    "Job004" : {
+      "Type" : "Job:Command",
+      "SubApplication" : "T_DEMOCICD",
+      "CreatedBy" : "antonio_almeida@bmc.com",
+      "RunAs" : "bmc",
+      "Application" : "T_DEMOCICD",
+      "Command" : "sleep 180",
+      "Host" : "zzz-linux-agent-01",
+      "When" : {
+        "WeekDays" : [ "NONE" ],
+        "MonthDays" : [ "ALL" ],
+        "DaysRelation" : "OR"
+      },
+      "eventsToWaitFor" : {
+        "Type" : "WaitForEvents",
+        "Events" : [ {
+          "Event" : "Job002-TO-Job004"
+        }, {
+          "Event" : "Job003-TO-Job004"
+        } ]
+      },
+      "eventsToAdd" : {
+        "Type" : "AddEvents",
+        "Events" : [ {
+          "Event" : "Job004-TO-Job005"
+        } ]
+      },
+      "eventsToDelete" : {
+        "Type" : "DeleteEvents",
+        "Events" : [ {
+          "Event" : "Job002-TO-Job004"
+        }, {
+          "Event" : "Job003-TO-Job004"
+        } ]
+      }
+    },
+    "Job005" : {
+      "Type" : "Job:Command",
+      "SubApplication" : "T_DEMOCICD",
+      "CreatedBy" : "antonio_almeida@bmc.com",
+      "RunAs" : "bmc",
+      "Application" : "T_DEMOCICD",
+      "Command" : "sleep 180",
+      "Host" : "zzz-linux-agent-01",
+      "When" : {
+        "WeekDays" : [ "NONE" ],
+        "MonthDays" : [ "ALL" ],
+        "DaysRelation" : "OR"
+      },
+      "eventsToWaitFor" : {
+        "Type" : "WaitForEvents",
+        "Events" : [ {
+          "Event" : "Job004-TO-Job005"
+        } ]
+      },
+      "eventsToAdd" : {
+        "Type" : "AddEvents",
+        "Events" : [ {
+          "Event" : "Job005-TO-Job006"
+        }, {
+          "Event" : "Job005-TO-Job007"
+        } ]
+      },
+      "eventsToDelete" : {
+        "Type" : "DeleteEvents",
+        "Events" : [ {
+          "Event" : "Job004-TO-Job005"
+        } ]
+      }
+    },
+    "Job006" : {
+      "Type" : "Job:Command",
+      "SubApplication" : "T_DEMOCICD",
+      "CreatedBy" : "antonio_almeida@bmc.com",
+      "RunAs" : "bmc",
+      "Application" : "T_DEMOCICD",
+      "Command" : "sleep 180",
+      "Host" : "zzz-linux-agent-01",
+      "When" : {
+        "WeekDays" : [ "NONE" ],
+        "MonthDays" : [ "ALL" ],
+        "DaysRelation" : "OR"
+      },
+      "eventsToWaitFor" : {
+        "Type" : "WaitForEvents",
+        "Events" : [ {
+          "Event" : "Job005-TO-Job006"
+        } ]
+      },
+      "eventsToAdd" : {
+        "Type" : "AddEvents",
+        "Events" : [ {
+          "Event" : "Job006-TO-Job008"
+        }, {
+          "Event" : "Job006-TO-Job009"
+        } ]
+      },
+      "eventsToDelete" : {
+        "Type" : "DeleteEvents",
+        "Events" : [ {
+          "Event" : "Job005-TO-Job006"
+        } ]
+      }
+    },
+    "Job007" : {
+      "Type" : "Job:Command",
+      "SubApplication" : "T_DEMOCICD",
+      "CreatedBy" : "antonio_almeida@bmc.com",
+      "RunAs" : "bmc",
+      "Application" : "T_DEMOCICD",
+      "Command" : "sleep 180",
+      "Host" : "zzz-linux-agent-01",
+      "When" : {
+        "WeekDays" : [ "NONE" ],
+        "MonthDays" : [ "ALL" ],
+        "DaysRelation" : "OR"
+      },
+      "eventsToWaitFor" : {
+        "Type" : "WaitForEvents",
+        "Events" : [ {
+          "Event" : "Job005-TO-Job007"
+        } ]
+      },
+      "eventsToAdd" : {
+        "Type" : "AddEvents",
+        "Events" : [ {
+          "Event" : "Job007-TO-Job010"
+        } ]
+      },
+      "eventsToDelete" : {
+        "Type" : "DeleteEvents",
+        "Events" : [ {
+          "Event" : "Job005-TO-Job007"
+        } ]
+      }
+    },
+    "Job008" : {
+      "Type" : "Job:Command",
+      "SubApplication" : "T_DEMOCICD",
+      "CreatedBy" : "antonio_almeida@bmc.com",
+      "RunAs" : "bmc",
+      "Application" : "T_DEMOCICD",
+      "Command" : "sleep 180",
+      "Host" : "zzz-linux-agent-01",
+      "When" : {
+        "WeekDays" : [ "NONE" ],
+        "MonthDays" : [ "ALL" ],
+        "DaysRelation" : "OR"
+      },
+      "eventsToWaitFor" : {
+        "Type" : "WaitForEvents",
+        "Events" : [ {
+          "Event" : "Job006-TO-Job008"
+        } ]
+      },
+      "eventsToDelete" : {
+        "Type" : "DeleteEvents",
+        "Events" : [ {
+          "Event" : "Job006-TO-Job008"
+        } ]
+      }
+    },
+    "Job009" : {
+      "Type" : "Job:Command",
+      "SubApplication" : "T_DEMOCICD",
+      "CreatedBy" : "antonio_almeida@bmc.com",
+      "RunAs" : "bmc",
+      "Application" : "T_DEMOCICD",
+      "Command" : "sleep 180",
+      "Host" : "zzz-linux-agent-01",
+      "When" : {
+        "WeekDays" : [ "NONE" ],
+        "MonthDays" : [ "ALL" ],
+        "DaysRelation" : "OR"
+      },
+      "eventsToWaitFor" : {
+        "Type" : "WaitForEvents",
+        "Events" : [ {
+          "Event" : "Job006-TO-Job009"
+        } ]
+      },
+      "eventsToDelete" : {
+        "Type" : "DeleteEvents",
+        "Events" : [ {
+          "Event" : "Job006-TO-Job009"
+        } ]
+      }
+    },
+    "Job010" : {
+      "Type" : "Job:Command",
+      "SubApplication" : "T_DEMOCICD",
+      "CreatedBy" : "antonio_almeida@bmc.com",
+      "RunAs" : "bmc",
+      "Application" : "T_DEMOCICD",
+      "Command" : "sleep 180",
+      "Host" : "zzz-linux-agent-01",
+      "When" : {
+        "WeekDays" : [ "NONE" ],
+        "MonthDays" : [ "ALL" ],
+        "DaysRelation" : "OR"
+      },
+      "eventsToWaitFor" : {
+        "Type" : "WaitForEvents",
+        "Events" : [ {
+          "Event" : "Job007-TO-Job010"
+        } ]
+      },
+      "eventsToDelete" : {
+        "Type" : "DeleteEvents",
+        "Events" : [ {
+          "Event" : "Job007-TO-Job010"
+        } ]
+      }
+    }
+  }
+}

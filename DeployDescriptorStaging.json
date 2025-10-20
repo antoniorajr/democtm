@@ -1,0 +1,26 @@
+{
+  "DeployDescriptor":
+  [
+    {
+      "Property" :"ControlmServer",
+      "Assign" : "IN01"
+    },
+    {
+      "Property" :"Application",
+      "Replace" : [ {"T(.*)" : "S$1"} ]
+    },
+    {
+      "Property" :"SubApplication",
+      "Replace" : [ {"T(.*)" : "S$1"} ]
+    },
+    {
+      "ApplyOn"     :  {"Type":"Folder"},
+      "Property" : "@",
+      "Replace" : [ {"T(.*)" : "S$1"} ]
+    }
+  ]
+}
+
+
+
+
